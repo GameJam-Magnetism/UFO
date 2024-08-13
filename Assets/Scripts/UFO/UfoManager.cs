@@ -16,6 +16,7 @@ public class UfoManager : MonoBehaviour
     public float _speed { get; private set; }
     public float _accelSpeed { get; private set; }
     public MagnetState _magnetState { get; set; }
+    public bool _poleChanged { get; set; }
     //UI
     private Transform _handle;
     [SerializeField] private GameObject _gameOverCanvas;
@@ -232,6 +233,7 @@ public class UfoManager : MonoBehaviour
                         break;
                     case ItemAbility.PoleChange:
                         GameObject.Find("ObstacleManager").GetComponent<ObstacleManager>().OnPoleChange(_magnetState); //Change all obstacles' pole
+                        StartCoroutine(PoleRock());
                         break;
                     case ItemAbility.SurfaceCleaning:
                         CleanSurface(); //Clean 3 trash
@@ -250,6 +252,12 @@ public class UfoManager : MonoBehaviour
             EnterMagnetFieldEvent?.Invoke(collision);
         }
 
+    }
+    private IEnumerator PoleRock()
+    {
+        _poleChanged = true;
+        yield return new WaitForSeconds(2.5f);
+        _poleChanged = false;
     }
 
     private IEnumerator CometCrashed()

@@ -43,7 +43,8 @@ public class ItemInfo : MonoBehaviour
         // �������� N�� S�� ������
         if (!_notSpawned)
             magnetState = (Random.value > 0.5f) ? MagnetState.N : MagnetState.S;
-
+        if (GameObject.Find("UFO").GetComponent<UfoManager>()._poleChanged)
+            magnetState = GameObject.Find("UFO").GetComponent<UfoManager>()._magnetState;
         // If the type is Item, set the ability randomly
         if (type == ItemType.Item)
         {
@@ -54,7 +55,8 @@ public class ItemInfo : MonoBehaviour
                 if (tempnum <= 0.5f)
                 {
                     ability = ItemAbility.Repair;
-                }else if (tempnum <= 0.75f)
+                }
+                else if (tempnum <= 0.75f)
                 {
                     ability = ItemAbility.PoleChange;
                 }
